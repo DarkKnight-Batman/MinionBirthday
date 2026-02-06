@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Our Sakura!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --minion-yellow: #fde047;
+            --minion-blue: #3b82f6;
+            --sakura-pink: #fbcfe8;
+            --sakura-dark: #f472b6;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #fffbeb 100%);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-fredoka { font-family: 'Fredoka One', cursive; }
+        .font-pacifico { font-family: 'Pacifico', cursive; }
+
+        /* Sakura Petal Animation */
+        .petal {
+            position: fixed;
+            background-color: #ffb7c5;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.36, 0, 0.66, -0.56) both;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+        }
+
+        /* Photo Frames */
+        .polaroid-frame {
+            background: white;
+            padding: 15px 15px 45px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+            transition: transform 0.3s ease;
+        }
+        .polaroid-frame:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 20;
+        }
+
+        .floral-frame {
+            position: relative;
+            padding: 10px;
+            background: white;
+            border: 8px solid #fce7f3;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.2);
+        }
+        .floral-frame::before {
+            content: '🌸';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 2rem;
+        }
+        .floral-frame::after {
+            content: '🌸';
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 2rem;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-box:hover { transform: scale(1.1); }
+        .gift-top { transition: transform 0.5s; }
+        .gift-box.open .gift-top { transform: translateY(-50px) rotate(-10deg); opacity: 0; }
+        .gift-box.open .gift-content { opacity: 1; transform: translateY(-80px) scale(1.2); }
+
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: #fde047;
+            position: relative;
+            border-radius: 5px;
+        }
+        .flame {
+            width: 12px;
+            height: 18px;
+            background: #ff6b6b;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -15px;
+            left: -1px;
+            animation: flicker 0.1s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+        .flame.out { display: none; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <svg class="absolute top-0 right-0 w-64 h-64 text-pink-100 opacity-50" fill="currentColor" viewBox="0 0 100 100">
+                <path d="M50 0 C60 20 90 20 100 50 C90 80 60 80 50 100 C40 80 10 80 0 50 C10 20 40 20 50 0"></path>
+            </svg>
+        </div>
+
+        <div class="z-10 text-center px-4">
+            <h2 class="text-minion-blue font-fredoka text-2xl md:text-3xl mb-2 tracking-widest uppercase">Yay! It's Your Day!</h2>
+            <h1 class="text-6xl md:text-8xl font-pacifico text-pink-500 mb-6 drop-shadow-lg bounce-in">Happy Birthday!</h1>
+            
+            <!-- Hero Photo Frame -->
+            <div class="mb-8 flex justify-center">
+                <div class="floral-frame w-48 h-48 md:w-64 md:h-64 overflow-hidden">
+                    <img id="hero-photo" src="https://via.placeholder.com/400?text=Birthday+Queen" alt="Birthday Girl" 
+                         class="w-full h-full object-cover" 
+                         onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=Lucky'">
+                </div>
+            </div>
+
+            <p class="text-gray-700 text-xl md:text-2xl max-w-2xl mx-auto font-light leading-relaxed">
+                To the girl with a <span class="font-bold text-yellow-500">Minion heart</span> and a <span class="font-bold text-pink-400">Sakura soul</span>.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#about" class="bg-yellow-400 hover:bg-yellow-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all transform hover:-translate-y-1">Meet the Birthday Girl</a>
+            </div>
+        </div>
+
+        <!-- Floating Minion-like goggles icon -->
+        <div class="absolute bottom-10 left-10 floating opacity-40 hidden md:block">
+            <svg width="80" height="80" viewBox="0 0 100 100">
+                <circle cx="35" cy="50" r="15" fill="white" stroke="#333" stroke-width="4"/>
+                <circle cx="65" cy="50" r="15" fill="white" stroke="#333" stroke-width="4"/>
+                <rect x="10" y="45" width="80" height="10" rx="5" fill="#333"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Personality Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Minion Side Frame -->
+            <div class="glass p-8 shadow-xl transform rotate-2">
+                <div class="polaroid-frame mb-6 transform -rotate-3">
+                    <div class="w-full h-64 bg-yellow-50 overflow-hidden">
+                        <!-- REPLACE SRC BELOW WITH HER FUN PHOTO -->
+                        <img src="https://via.placeholder.com/400?text=Fun+Moments" 
+                             alt="Happy Minion Soul" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://api.dicebear.com/7.x/fun-emoji/svg?seed=happy'">
+                    </div>
+                    <p class="font-fredoka text-center mt-4 text-yellow-600 text-xl">Pure Joy! 🍌</p>
+                </div>
+                <h3 class="font-fredoka text-3xl text-yellow-600 mb-4">A Happy Minion Soul</h3>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    You bring laughter wherever you go! Your energy is infectious, your joy is boundless, and you make even the simplest moments feel like a grand celebration. Stay goofy, stay happy!
+                </p>
+            </div>
+
+            <!-- Sakura Side Frame -->
+            <div class="glass p-8 shadow-xl transform -rotate-2">
+                <div class="floral-frame mb-6">
+                    <div class="w-full h-64 bg-pink-50 overflow-hidden">
+                        <!-- REPLACE SRC BELOW WITH HER BEAUTIFUL PHOTO -->
+                        <img src="./Nava.png" 
+                             alt="Sakura Soul" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://api.dicebear.com/7.x/notionists/svg?seed=Sakura'">
+                    </div>
+                </div>
+                <h3 class="font-pacifico text-3xl text-pink-500 mb-4">The Sakura of Her World</h3>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Like the cherry blossoms in spring, you bring beauty and renewal to everyone around you. You are kind, gentle, and have a heart that blooms with compassion. You truly make this world a more beautiful place.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="py-20 bg-blue-50 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="font-fredoka text-4xl text-minion-blue mb-12">Some Surprises For You...</h2>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center justify-center">
+                <!-- Gift Box -->
+                <div class="flex flex-col items-center">
+                    <p class="mb-4 text-gray-500 font-bold uppercase tracking-widest">Tap to Open</p>
+                    <div id="gift" class="gift-box" onclick="toggleGift()">
+                        <div class="gift-top absolute top-0 left-0 w-full h-1/3 bg-red-500 rounded-t-lg z-20 border-b-4 border-red-700"></div>
+                        <div class="gift-body absolute bottom-0 left-0 w-full h-2/3 bg-red-400 rounded-b-lg z-10"></div>
+                        <div class="absolute inset-0 flex justify-center z-15">
+                            <div class="w-4 h-full bg-yellow-400"></div>
+                        </div>
+                        <div class="gift-content absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 z-0">
+                            <span class="text-5xl">💝</span>
+                        </div>
+                    </div>
+                    <p id="gift-msg" class="mt-6 text-pink-600 font-bold opacity-0 transition-opacity">"You are the best gift to us!"</p>
+                </div>
+
+                <!-- Cake -->
+                <div class="flex flex-col items-center">
+                    <p class="mb-4 text-gray-500 font-bold uppercase tracking-widest">Click Candles to Blow Them Out</p>
+                    <div class="relative w-48 h-32 bg-pink-200 rounded-t-3xl border-b-8 border-pink-300 shadow-lg mt-10">
+                        <div class="absolute -top-10 left-1/2 -translate-x-1/2 flex gap-4">
+                            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+                            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+                            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="font-fredoka text-pink-400 opacity-50">YUM!</span>
+                        </div>
+                    </div>
+                    <div class="w-56 h-4 bg-white rounded-full shadow-sm mt-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wish Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-3xl mx-auto glass p-10 text-center shadow-2xl border-t-8 border-yellow-400">
+            <h2 class="font-pacifico text-4xl text-pink-500 mb-8">To Our Good Soul...</h2>
+            <div class="space-y-6 text-xl text-gray-700 leading-relaxed italic">
+                <p>"May your year be filled with 'Bello' moments and endless happiness."</p>
+                <p>"May you continue to bloom like the Sakura, even in the coldest winters."</p>
+                <p>"Never stop being the wonderful, kind, and energetic person you are."</p>
+                <div class="text-3xl mt-8">🍌 🌸 🎂 🌸 🍌</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-gray-400 text-sm">
+        <p>Made with ❤️ for the world's best Sakura Soul</p>
+    </footer>
+
+    <!-- Custom Modal for Messages -->
+    <div id="modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center">
+            <h3 id="modal-title" class="font-fredoka text-2xl text-yellow-600 mb-4"></h3>
+            <p id="modal-body" class="text-gray-600 mb-6"></p>
+            <button onclick="closeModal()" class="bg-pink-500 text-white px-6 py-2 rounded-full font-bold">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Sakura Falling Effect
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 15 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 5 + 5;
+            const delay = Math.random() * 5;
+
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${left}vw`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `${delay}s`;
+
+            document.body.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, (duration + delay) * 1000);
+        }
+
+        setInterval(createPetal, 300);
+
+        function toggleGift() {
+            const gift = document.getElementById('gift');
+            const msg = document.getElementById('gift-msg');
+            gift.classList.toggle('open');
+            if (gift.classList.contains('open')) {
+                msg.style.opacity = '1';
+                showModal("Surprise!", "Inside this gift is a million hugs and a year full of happiness! 💝");
+            } else {
+                msg.style.opacity = '0';
+            }
+        }
+
+        function blowCandle(candle) {
+            const flame = candle.querySelector('.flame');
+            if (!flame.classList.contains('out')) {
+                flame.classList.add('out');
+                checkAllCandles();
+            }
+        }
+
+        function checkAllCandles() {
+            const flames = document.querySelectorAll('.flame:not(.out)');
+            if (flames.length === 0) {
+                setTimeout(() => {
+                    showModal("Wish Granted!", "Make a big wish! We hope it comes true this year! 🎂✨");
+                }, 500);
+            }
+        }
+
+        function showModal(title, body) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerText = body;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
